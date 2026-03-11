@@ -5,11 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MY Portfolio | Elevating Visions</title>
     
-    <!-- تحديث أيقونة الموقع (Favicon) إلى إيموجي لوحة الألوان 🎨 -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- استدعاء خطوط عربية عصرية ومميزة -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=IBM+Plex+Sans+Arabic:wght@300;500;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
@@ -28,203 +26,99 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* شاشة التحميل (Preloader) */
         #preloader {
-            position: fixed;
-            inset: 0;
-            background: var(--bg-dark);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s;
+            position: fixed; inset: 0; background: var(--bg-dark);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 9999; transition: opacity 0.8s ease, visibility 0.8s;
         }
         
-        .loader-emoji {
-            font-size: 5rem;
-            animation: pulse-emoji 1.5s infinite ease-in-out;
-            filter: drop-shadow(0 0 20px rgba(168, 85, 247, 0.4));
-        }
+        .loader-emoji { font-size: 5rem; animation: pulse-emoji 1.5s infinite ease-in-out; }
+        @keyframes pulse-emoji { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.2); opacity: 1; } }
 
-        @keyframes pulse-emoji {
-            0%, 100% { transform: scale(1); opacity: 0.8; }
-            50% { transform: scale(1.2); opacity: 1; }
-        }
-
-        .loader-text {
-            margin-top: 20px;
-            font-family: 'Cairo', sans-serif;
-            font-size: 0.9rem;
-            letter-spacing: 0.2em;
-            color: #666;
-            text-transform: uppercase;
-        }
-
-        h1, h2, .title-font {
-            font-family: 'Cairo', sans-serif;
-        }
+        h1, h2, .title-font { font-family: 'Cairo', sans-serif; }
 
         .brand-gradient {
             background: linear-gradient(135deg, #fff 30%, var(--accent-purple) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
             font-weight: 900;
-            letter-spacing: -0.02em;
         }
 
         .bg-glow {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.1) 0%, transparent 35%),
                         radial-gradient(circle at 85% 85%, rgba(79, 70, 229, 0.1) 0%, transparent 35%);
             z-index: -1;
         }
 
         .glass-nav {
-            background: rgba(10, 10, 10, 0.6);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: 100px;
-            padding: 6px;
+            background: rgba(10, 10, 10, 0.6); backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border); border-radius: 100px; padding: 6px;
         }
 
         .nav-link {
-            padding: 8px 24px;
-            border-radius: 100px;
-            font-size: 13px;
-            font-weight: 600;
-            transition: 0.4s cubic-bezier(0.2, 1, 0.3, 1);
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            padding: 8px 16px; border-radius: 100px; font-size: 12px; font-weight: 600;
+            transition: 0.4s; display: flex; align-items: center; gap: 6px;
         }
+        @media (min-width: 768px) { .nav-link { padding: 8px 24px; font-size: 13px; } }
 
-        .nav-link.active {
-            background: #fff;
-            color: #000;
-            box-shadow: 0 4px 15px rgba(255,255,255,0.1);
-        }
+        .nav-link.active { background: #fff; color: #000; }
 
-        .hero-title {
-            font-size: clamp(4rem, 12vw, 10rem);
-            line-height: 0.8;
-            font-weight: 900;
-            letter-spacing: -0.04em;
-        }
-        .hero-title .outline {
-            color: transparent;
-            -webkit-text-stroke: 1px rgba(255,255,255,0.6);
-        }
-        .hero-title .visions {
-            display: block;
-            font-style: italic;
-            background: linear-gradient(to right, #c084fc, #8b5cf6);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-top: 10px;
-        }
+        .hero-title { font-size: clamp(3.5rem, 12vw, 10rem); line-height: 0.8; font-weight: 900; }
+        .hero-title .outline { color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.6); }
+        .hero-title .visions { display: block; font-style: italic; background: linear-gradient(to right, #c084fc, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
-        /* 3D Carousel Enhanced */
+        /* 3D Carousel Enhanced - Responsive Fixes */
         .perspective-container {
-            perspective: 2000px;
-            height: 550px;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: visible;
+            perspective: 1200px; /* تقليل المنظور للموبايل لتقليل التشويه */
+            height: 500px; width: 100%;
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: visible;
         }
+        @media (min-width: 768px) { .perspective-container { perspective: 2000px; height: 600px; } }
+
         .carousel-3d {
             position: relative;
-            width: 280px;
-            height: 400px;
+            width: 200px; height: 280px; /* حجم أصغر للموبايل */
             transform-style: preserve-3d;
             transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-            pointer-events: none;
         }
+        @media (min-width: 768px) { .carousel-3d { width: 300px; height: 420px; } }
+
         .carousel-item {
-            position: absolute;
-            inset: 0;
+            position: absolute; inset: 0;
             transform-style: preserve-3d;
-            pointer-events: auto !important;
             transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
             cursor: pointer;
         }
+
         .card-face {
-            position: absolute;
-            inset: 0;
+            position: absolute; inset: 0;
             backface-visibility: hidden;
-            border-radius: 24px;
-            overflow: hidden;
+            border-radius: 20px; overflow: hidden;
             border: 1px solid var(--glass-border);
-            box-shadow: 0 15px 35px -8px rgba(0, 0, 0, 0.5);
-            transition: all 0.5s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
         .card-face.back { transform: rotateY(180deg); }
-        .carousel-item img { 
-            width: 100%; height: 100%; object-fit: cover; 
-            transition: 0.5s;
-        }
+        .carousel-item img { width: 100%; height: 100%; object-fit: cover; }
 
-        .carousel-item.far-away {
-            opacity: 0.1;
-            filter: blur(4px) grayscale(0.2);
-            pointer-events: none !important;
-            transform: scale(0.9) !important;
-        }
-        .carousel-item.side-view {
-            opacity: 0.6;
-            filter: blur(1px);
-        }
+        .carousel-item.far-away { opacity: 0.05; filter: blur(6px); transform: scale(0.8) !important; pointer-events: none !important; }
+        .carousel-item.side-view { opacity: 0.4; filter: blur(2px); }
 
         .btn-modern {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid var(--glass-border);
-            padding: 16px 48px;
-            border-radius: 100px;
-            font-weight: 700;
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: 0.4s;
-            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border);
+            padding: 14px 36px; border-radius: 100px; font-weight: 700; font-size: 13px;
+            text-transform: uppercase; transition: 0.4s; backdrop-filter: blur(10px);
         }
-        .btn-modern:hover {
-            background: #fff;
-            color: #000;
-            transform: translateY(-4px);
-            box-shadow: 0 15px 30px rgba(255,255,255,0.1);
-        }
+        .btn-modern:hover { background: #fff; color: #000; transform: translateY(-4px); }
 
         .glass-modal {
-            background: rgba(8, 8, 8, 0.85);
-            backdrop-filter: blur(40px);
-            border: 1px solid var(--glass-border);
-            border-radius: 40px;
-        }
-
-        .cat-btn {
-            transition: all 0.3s ease;
-            position: relative;
-        }
-        .cat-btn.active::after {
-            content: '';
-            position: absolute;
-            bottom: -8px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 20px;
-            height: 2px;
-            background: var(--accent-purple);
-            border-radius: 2px;
+            background: rgba(8, 8, 8, 0.95); backdrop-filter: blur(40px);
+            border-radius: 30px; overflow: hidden;
         }
     </style>
 </head>
 <body>
 
-    <!-- شاشة التحميل بلوحة الألوان 🎨 -->
     <div id="preloader">
         <div class="loader-emoji">🎨</div>
         <div class="loader-text">Loading Creativity</div>
@@ -232,50 +126,45 @@
 
     <div class="bg-glow"></div>
 
-    <header class="fixed top-0 left-0 w-full z-[100] px-8 py-8 flex justify-between items-center">
-        <div class="text-2xl brand-gradient title-font">MY Portfolio</div>
-        
-        <div class="glass-nav flex gap-1">
-            <button onclick="showTab('home')" id="btn-home" class="nav-link active"><i data-lucide="home" size="16"></i> الرئيسية</button>
-            <button onclick="showTab('graphic')" id="btn-graphic" class="nav-link text-neutral-400"><i data-lucide="palette" size="16"></i> الأعمال</button>
-            <button onclick="showTab('contact')" id="btn-contact" class="nav-link text-neutral-400"><i data-lucide="mail" size="16"></i> تواصل</button>
-        </div>
-
-        <div class="flex items-center gap-6">
-            <a href="https://wa.me/201069101974" class="text-neutral-400 hover:text-white transition-colors"><i data-lucide="message-circle" size="20"></i></a>
-            <button onclick="window.location.href='https://wa.me/201069101974'" class="hidden md:block text-[11px] font-bold border border-white/20 px-6 py-2.5 rounded-full hover:bg-white hover:text-black transition-all uppercase tracking-widest">Start Project</button>
-        </div>
+    <header class="fixed top-0 left-0 w-full z-[100] px-4 md:px-8 py-6 flex justify-between items-center">
+        <div class="text-xl md:text-2xl brand-gradient title-font">MY Portfolio</div>
+        <nav class="glass-nav flex gap-1">
+            <button onclick="showTab('home')" id="btn-home" class="nav-link active"><i data-lucide="home" size="14"></i> <span class="hidden sm:inline">الرئيسية</span></button>
+            <button onclick="showTab('graphic')" id="btn-graphic" class="nav-link text-neutral-400"><i data-lucide="palette" size="14"></i> <span class="hidden sm:inline">الأعمال</span></button>
+            <button onclick="showTab('contact')" id="btn-contact" class="nav-link text-neutral-400"><i data-lucide="mail" size="14"></i> <span class="hidden sm:inline">تواصل</span></button>
+        </nav>
     </header>
 
     <main class="relative z-10">
-        <!-- Hero Section -->
+        <!-- Hero -->
         <section id="tab-home" class="min-h-screen flex flex-col items-center justify-center text-center px-6">
             <h1 class="hero-title title-font">
                 <span class="outline">Elevating</span>
                 <span class="visions">Visions</span>
             </h1>
-            <p class="max-w-xl mt-10 text-neutral-400 text-lg font-light leading-relaxed">
-                مصمم تجارب بصرية أؤمن بأن الأناقة تكمن في البساطة. أساعد العلامات التجارية على النمو من خلال تصاميم مدروسة تخاطب الوجدان.
+            <p class="max-w-xl mt-8 text-neutral-400 text-base md:text-lg font-light">
+                مصمم تجارب بصرية أؤمن بأن الأناقة تكمن في البساطة. أساعد العلامات التجارية على النمو من خلال تصاميم مدروسة.
             </p>
-            <button onclick="showTab('graphic')" class="btn-modern mt-12">اكتشف الأعمال</button>
+            <button onclick="showTab('graphic')" class="btn-modern mt-10">اكتشف الأعمال</button>
         </section>
 
-        <!-- Gallery Section -->
-        <section id="tab-graphic" class="hidden min-h-screen pt-40 flex flex-col items-center">
-            <div class="flex flex-wrap justify-center gap-8 mb-20 px-4">
-                <button onclick="filterCategory('social')" class="cat-btn active font-bold text-xs tracking-[0.3em] uppercase text-white" data-cat="social">Social Media</button>
-                <button onclick="filterCategory('logo')" class="cat-btn font-bold text-xs tracking-[0.3em] uppercase text-neutral-600 hover:text-white transition-colors" data-cat="logo">Identities</button>  
-                <button onclick="filterCategory('uiux')" class="cat-btn font-bold text-xs tracking-[0.3em] uppercase text-neutral-600 hover:text-white transition-colors" data-cat="uiux">UI/UX</button>
-                <button onclick="filterCategory('prints')" class="cat-btn font-bold text-xs tracking-[0.3em] uppercase text-neutral-600 hover:text-white transition-colors" data-cat="prints">Printed Materials</button>        
+        <!-- Gallery -->
+        <section id="tab-graphic" class="hidden min-h-screen pt-32 pb-20 flex flex-col items-center">
+            <div class="flex flex-wrap justify-center gap-4 md:gap-8 mb-12 px-4">
+                <button onclick="filterCategory('social')" class="cat-btn active font-bold text-[10px] tracking-widest uppercase text-white" data-cat="social">Social Media</button>
+                <button onclick="filterCategory('logo')" class="cat-btn font-bold text-[10px] tracking-widest uppercase text-neutral-600 hover:text-white" data-cat="logo">Identities</button> 
+                <button onclick="filterCategory('uiux')" class="cat-btn font-bold text-[10px] tracking-widest uppercase text-neutral-600 hover:text-white" data-cat="uiux">UI/UX</button>
             </div>
 
             <div class="perspective-container">
-                <button onclick="rotateCarousel(-1)" class="absolute left-6 lg:left-12 z-[200] p-5 rounded-full border border-white/10 bg-black/50 backdrop-blur-md hover:bg-white hover:text-black transition-all shadow-xl"><i data-lucide="chevron-left"></i></button>
-                <button onclick="rotateCarousel(1)" class="absolute right-6 lg:right-12 z-[200] p-5 rounded-full border border-white/10 bg-black/50 backdrop-blur-md hover:bg-white hover:text-black transition-all shadow-xl"><i data-lucide="chevron-right"></i></button>
+                <!-- أزرار التنقل أصغر في الموبايل -->
+                <button onclick="rotateCarousel(-1)" class="absolute left-4 md:left-12 z-[200] p-3 md:p-5 rounded-full border border-white/10 bg-black/50 backdrop-blur-md hover:bg-white hover:text-black transition-all"><i data-lucide="chevron-left"></i></button>
+                <button onclick="rotateCarousel(1)" class="absolute right-4 md:right-12 z-[200] p-3 md:p-5 rounded-full border border-white/10 bg-black/50 backdrop-blur-md hover:bg-white hover:text-black transition-all"><i data-lucide="chevron-right"></i></button>
                 <div id="carousel" class="carousel-3d"></div>
             </div>
         </section>
 
+        
         <!-- Contact Section -->
         <section id="tab-contact" class="hidden min-h-screen flex flex-col items-center justify-center text-center px-6">
             <h2 class="text-6xl font-black title-font mb-8">لنعمل معاً</h2>
@@ -284,39 +173,30 @@
         </section>
     </main>
 
-    <!-- Project Detail Modal -->
-    <div id="detailModal" class="fixed inset-0 z-[1000] hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-xl">
-        <div class="glass-modal max-w-[1150px] w-full h-[85vh] flex flex-col lg:flex-row overflow-hidden relative shadow-2xl">
-            <div class="lg:w-2/3 bg-black relative">
-                <img id="modalImg" src="" class="w-full h-full object-contain">
-                <button onclick="closeModal()" class="absolute top-6 left-6 p-3 bg-black/40 rounded-full hover:bg-red-500 transition-all"><i data-lucide="x"></i></button>
-            </div>
-            <div class="lg:w-1/3 p-12 flex flex-col justify-center text-right">
-                <h3 id="modalTitle" class="text-4xl font-black title-font mb-6 leading-tight"></h3>
-                <p id="modalDesc" class="text-neutral-400 leading-relaxed mb-12 font-light text-lg"></p>
-                <a id="modalWa" href="#" target="_blank" class="btn-modern text-center block w-full">طلب مشروع مماثل</a>
+    <!-- Modal -->
+    <div id="detailModal" class="fixed inset-0 z-[1000] hidden flex items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+        <div class="glass-modal max-w-5xl w-full max-h-[90vh] flex flex-col md:row overflow-y-auto md:overflow-hidden relative">
+            <button onclick="closeModal()" class="absolute top-4 left-4 z-50 p-2 bg-black/50 rounded-full"><i data-lucide="x"></i></button>
+            <div class="flex flex-col md:flex-row h-full">
+                <div class="md:w-2/3 bg-black">
+                    <img id="modalImg" src="" class="w-full h-full object-contain">
+                </div>
+                <div class="md:w-1/3 p-8 md:p-12 flex flex-col justify-center text-right">
+                    <h3 id="modalTitle" class="text-3xl font-bold mb-4"></h3>
+                    <p id="modalDesc" class="text-neutral-400 mb-8 font-light"></p>
+                    <a id="modalWa" href="#" target="_blank" class="btn-modern text-center">طلب مشروع مماثل</a>
+                </div>
             </div>
         </div>
     </div>
 
     <script>
         const projects = [
-            { id: '1', title: 'حملة إعلانية إبداعية', category: 'social', desc: 'بوستات سوشيال ميديا مبتكرة تعكس هوية البراند بدقة وتجذب الانتباه.', img: 'https://i.postimg.cc/RZFxrfRf/Whats-App-Image-2026-03-11-at-9-46-56-AM.jpg' },
-            { id: '2', title: 'تصميم بصري حديث', category: 'social', desc: 'تجربة بصرية متكاملة تعتمد على تناسق الألوان والخطوط العصرية.', img: 'https://i.postimg.cc/wM8SLzqM/Whats-App-Image-2026-03-11-at-5-36-56-AM.jpg' },
-            { id: '3', title: 'توازن الألوان', category: 'social', desc: 'دمج العناصر الفنية لخلق توازن بصري مريح ومحفز للجمهور.', img: 'https://i.postimg.cc/15Mj5wqs/Whats-App-Image-2026-03-11-at-5-36-56-AM-(1).jpg' },
-            { id: '4', title: 'هوية رقمية', category: 'social', desc: 'بناء هوية قوية على منصات التواصل تعزز من قيمة العلامة التجارية.', img: 'https://i.postimg.cc/X781sdN6/Whats-App-Image-2026-03-11-at-5-36-55-AM.jpg' },
-            { id: '5', title: 'بوست مبتكر ', category: 'social', desc: 'تصميم جذاب يعكس هوية البراند ويشد انتباه المتابعين.', img: 'https://i.postimg.cc/vBwKm6rF/Whats-App-Image-2026-03-11-at-9-33-31-AM-(1).jpg' },
-            { id: '6', title: 'بوست مبتكر', category: 'social', desc: 'بوست بصري متناسق يجمع بين الألوان والخطوط العصرية.', img: 'https://i.postimg.cc/wTRDwbK0/Whats-App-Image-2026-03-11-at-9-33-31-AM.jpg' },
-            { id: '7', title: 'بوست مبتكر', category: 'social', desc: 'تصميم يخلق توازن بصري مريح ويحفز التفاعل.', img: 'https://i.postimg.cc/ydNZcLX3/Whats-App-Image-2026-03-11-at-9-33-31-AM-(3).jpg' },
-            { id: '8', title: 'بوست مبتكر', category: 'social', desc: 'محتوى يبرز هوية البراند ويعزز من قيمته الرقمية.', img: 'https://i.postimg.cc/wTNsXyJw/Whats-App-Image-2026-03-11-at-9-33-31-AM-(2).jpg' },
-            { id: '9', title: 'بوست مبتكر', category: 'social', desc: 'تصميم تفاعلي يركز على جذب المتابعين والمشاركة.', img: 'https://i.postimg.cc/fy9kfp3T/Whats-App-Image-2026-03-11-at-9-33-28-AM.jpg' },
-            { id: '10', title: 'بوست مبتكر ', category: 'social', desc: 'مزيج من الإبداع والوضوح البصري لجذب الانتباه.', img: 'https://i.postimg.cc/gjZHQGtc/Whats-App-Image-2026-03-11-at-9-33-27-AM.jpg' },
-            { id: '11', title: 'تصميم لوجو ', category: 'logo', desc: 'لوجو مبتكر يعكس هوية البراند بشكل احترافي وجذاب.', img: 'https://i.postimg.cc/4dMrpNhC/Whats-App-Image-2026-03-11-at-5-37-52-AM-(1).jpg' },
-            { id: '12', title: 'تصميم لوجو ', category: 'logo', desc: 'تصميم فريد يجمع بين البساطة والتميز البصري للعلامة التجارية.', img: 'https://i.postimg.cc/50jhHFyY/Whats-App-Image-2026-03-11-at-5-37-51-AM-(1).jpg' },
-            { id: '13', title: 'تصميم لوجو ', category: 'logo', desc: 'لوجو يعكس الاحترافية ويترك انطباعًا قويًا لدى العملاء.', img: 'https://i.postimg.cc/TPk8Ycd8/Whats-App-Image-2026-03-11-at-5-37-52-AM.jpg' },
-            { id: '14', title: 'تصميم لوجو ', category: 'logo', desc: 'لوجو حديث ومتناسق يعزز من هوية العلامة التجارية.', img: 'https://i.postimg.cc/rwNX7k7R/Whats-App-Image-2026-03-11-at-5-37-51-AM.jpg' },
-            { id: '15', title: 'تصميم واجهة ', category: 'uiux', desc: 'واجهة مستخدم حديثة توفر تجربة سلسة وجذابة للمستخدمين.', img: 'https://i.postimg.cc/4xB2zNr0/Whats-App-Image-2026-03-11-at-5-56-57-AM.jpg' },
-            { id: '16', title: 'تصميم واجهة ', category: 'uiux', desc: 'تصميم يركز على سهولة التفاعل وتقديم تجربة مستخدم مميزة.', img: 'https://i.postimg.cc/fRwgt0gX/Whats-App-Image-2026-03-11-at-9-33-27-AM-(1).jpg' }, 
+            { id: '1', title: 'حملة إعلانية إبداعية', category: 'social', desc: 'بوستات سوشيال ميديا مبتكرة تعكس هوية البراند بدقة.', img: 'https://i.postimg.cc/RZFxrfRf/Whats-App-Image-2026-03-11-at-9-46-56-AM.jpg' },
+            { id: '2', title: 'تصميم بصري حديث', category: 'social', desc: 'تجربة بصرية متكاملة تعتمد على تناسق الألوان.', img: 'https://i.postimg.cc/wM8SLzqM/Whats-App-Image-2026-03-11-at-5-36-56-AM.jpg' },
+            { id: '3', title: 'توازن الألوان', category: 'social', desc: 'دمج العناصر الفنية لخلق توازن بصري مريح.', img: 'https://i.postimg.cc/15Mj5wqs/Whats-App-Image-2026-03-11-at-5-36-56-AM-(1).jpg' },
+            { id: '11', title: 'تصميم لوجو احترافي', category: 'logo', desc: 'لوجو مبتكر يعكس هوية البراند بشكل احترافي.', img: 'https://i.postimg.cc/4dMrpNhC/Whats-App-Image-2026-03-11-at-5-37-52-AM-(1).jpg' },
+            { id: '15', title: 'واجهة مستخدم UI', category: 'uiux', desc: 'واجهة مستخدم حديثة توفر تجربة سلسة وجذابة.', img: 'https://i.postimg.cc/4xB2zNr0/Whats-App-Image-2026-03-11-at-5-56-57-AM.jpg' }
         ];
         
         let currentRotation = 0;
@@ -327,38 +207,30 @@
             lucide.createIcons(); 
             renderCarousel(); 
             window.addEventListener('resize', renderCarousel);
-
-            // إخفاء الـ Preloader بعد التحميل
             setTimeout(() => {
                 const loader = document.getElementById('preloader');
-                if (loader) {
-                    loader.style.opacity = '0';
-                    setTimeout(() => loader.style.visibility = 'hidden', 800);
-                }
-            }, 1200); 
+                if (loader) { loader.style.opacity = '0'; setTimeout(() => loader.style.visibility = 'hidden', 800); }
+            }, 1000);
         };
 
         function showTab(tabId) {
-            const sections = document.querySelectorAll('section');
-            sections.forEach(s => s.classList.add('hidden'));
-            const targetSection = document.getElementById(`tab-${tabId}`);
-            if (targetSection) targetSection.classList.remove('hidden');
-            
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
             document.querySelectorAll('.nav-link').forEach(btn => {
                 const isActive = btn.id === `btn-${tabId}`;
                 btn.classList.toggle('active', isActive);
                 btn.classList.toggle('text-neutral-400', !isActive);
             });
+            if(tabId === 'graphic') renderCarousel();
         }
 
         function filterCategory(cat) {
-            currentCategory = cat;
-            currentIndex = 0;
-            currentRotation = 0;
+            currentCategory = cat; currentIndex = 0; currentRotation = 0;
             document.querySelectorAll('.cat-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.cat === cat);
-                btn.classList.toggle('text-white', btn.dataset.cat === cat);
-                btn.classList.toggle('text-neutral-600', btn.dataset.cat !== cat);
+                const active = btn.dataset.cat === cat;
+                btn.classList.toggle('active', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('text-neutral-600', !active);
             });
             renderCarousel();
         }
@@ -373,9 +245,10 @@
             const count = filtered.length || 1;
             const angleStep = 360 / count;
             
-            const baseRadius = window.innerWidth < 768 ? 180 : 380;
-            const extraSpacePerItem = window.innerWidth < 768 ? 20 : 40;
-            const radius = baseRadius + (count > 5 ? (count - 5) * extraSpacePerItem : 0);
+            // تعديل الحسابات للموبايل ليكون القطر مناسباً لحجم الشاشة الصغير
+            const isMobile = window.innerWidth < 768;
+            const baseRadius = isMobile ? 220 : 450; 
+            const radius = baseRadius + (count > 5 ? (count - 5) * (isMobile ? 15 : 30) : 0);
 
             filtered.forEach((p, i) => {
                 const item = document.createElement('div');
@@ -387,20 +260,9 @@
                     <div class="card-face front"><img src="${p.img}" loading="lazy"></div>
                     <div class="card-face back"><img src="${p.img}" loading="lazy"></div>
                 `;
-                item.onclick = () => {
-                    if (currentIndex !== i) {
-                        const count = projects.filter(p => p.category === currentCategory).length;
-                        let diff = i - currentIndex;
-                        if (diff > count / 2) diff -= count;
-                        if (diff < -count / 2) diff += count;
-                        rotateCarousel(diff);
-                    } else {
-                        openProject(p);
-                    }
-                };
+                item.onclick = () => currentIndex === i ? openProject(p) : rotateCarousel(i - currentIndex);
                 container.appendChild(item);
             });
-            
             updateCarouselState();
         }
 
@@ -409,9 +271,11 @@
             const count = filtered.length;
             if (count === 0) return;
             
+            // معالجة الدوران لأقصر طريق
+            if (Math.abs(dir) > count/2) dir = dir > 0 ? dir - count : dir + count;
+
             currentIndex = (currentIndex + dir + count) % count;
             currentRotation -= dir * (360 / count);
-            
             updateCarouselState();
         }
 
@@ -428,18 +292,9 @@
                 if (diff > count / 2) diff = count - diff;
 
                 item.classList.remove('far-away', 'side-view');
-                
-                if (diff === 0) {
-                    item.style.zIndex = "50";
-                    item.style.opacity = "1";
-                    item.style.filter = "blur(0px)";
-                } else if (diff === 1) {
-                    item.classList.add('side-view');
-                    item.style.zIndex = "20";
-                } else {
-                    item.classList.add('far-away');
-                    item.style.zIndex = "1";
-                }
+                if (diff === 0) { item.style.zIndex = "50"; item.style.opacity = "1"; item.style.filter = "none"; }
+                else if (diff === 1) { item.classList.add('side-view'); item.style.zIndex = "20"; }
+                else { item.classList.add('far-away'); item.style.zIndex = "1"; }
             });
         }
 
@@ -453,8 +308,7 @@
         }
 
         function closeModal() { 
-            const modal = document.getElementById('detailModal');
-            if (modal) modal.classList.add('hidden'); 
+            document.getElementById('detailModal').classList.add('hidden'); 
             document.body.style.overflow = 'auto';
         }
     </script>
