@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MY Portfolio | Elevating Visions</title>
+    
+    <!-- تحديث أيقونة الموقع (Favicon) إلى إيموجي لوحة الألوان 🎨 -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- استدعاء خطوط عربية عصرية ومميزة -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=IBM+Plex+Sans+Arabic:wght@300;500;700&display=swap" rel="stylesheet">
@@ -22,6 +26,39 @@
             font-family: 'IBM Plex Sans Arabic', sans-serif;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
+        }
+
+        /* شاشة التحميل (Preloader) */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s;
+        }
+        
+        .loader-emoji {
+            font-size: 5rem;
+            animation: pulse-emoji 1.5s infinite ease-in-out;
+            filter: drop-shadow(0 0 20px rgba(168, 85, 247, 0.4));
+        }
+
+        @keyframes pulse-emoji {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        .loader-text {
+            margin-top: 20px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.2em;
+            color: #666;
+            text-transform: uppercase;
         }
 
         h1, h2, .title-font {
@@ -131,7 +168,6 @@
             transition: 0.5s;
         }
 
-        /* تأثير العمق المطور */
         .carousel-item.far-away {
             opacity: 0.1;
             filter: blur(4px) grayscale(0.2);
@@ -188,10 +224,16 @@
 </head>
 <body>
 
+    <!-- شاشة التحميل بلوحة الألوان 🎨 -->
+    <div id="preloader">
+        <div class="loader-emoji">🎨</div>
+        <div class="loader-text">Loading Creativity</div>
+    </div>
+
     <div class="bg-glow"></div>
 
     <header class="fixed top-0 left-0 w-full z-[100] px-8 py-8 flex justify-between items-center">
-        <div class="text-2xl brand-gradient title-font">Mala Portfolio</div>
+        <div class="text-2xl brand-gradient title-font">MY Portfolio</div>
         
         <div class="glass-nav flex gap-1">
             <button onclick="showTab('home')" id="btn-home" class="nav-link active"><i data-lucide="home" size="16"></i> الرئيسية</button>
@@ -223,9 +265,9 @@
             <div class="flex flex-wrap justify-center gap-8 mb-20 px-4">
                 <button onclick="filterCategory('social')" class="cat-btn active font-bold text-xs tracking-[0.3em] uppercase text-white" data-cat="social">Social Media</button>
                 <button onclick="filterCategory('logo')" class="cat-btn font-bold text-xs tracking-[0.3em] uppercase text-neutral-600 hover:text-white transition-colors" data-cat="logo">Identities</button>  
-               <button onclick="filterCategory('uiux')" class="cat-btn font-bold text-xs tracking-[0.3em] uppercase text-neutral-600 hover:text-white transition-colors" data-cat="uiux">UI/UX</button>
-             <button onclick="filterCategory('prints')" class="cat-btn font-bold text-xs tracking-[0.3em] uppercase text-neutral-600 hover:text-white transition-colors" data-cat="prints">Printed Materials</button>        
-             </div>
+                <button onclick="filterCategory('uiux')" class="cat-btn font-bold text-xs tracking-[0.3em] uppercase text-neutral-600 hover:text-white transition-colors" data-cat="uiux">UI/UX</button>
+                <button onclick="filterCategory('prints')" class="cat-btn font-bold text-xs tracking-[0.3em] uppercase text-neutral-600 hover:text-white transition-colors" data-cat="prints">Printed Materials</button>        
+            </div>
 
             <div class="perspective-container">
                 <button onclick="rotateCarousel(-1)" class="absolute left-6 lg:left-12 z-[200] p-5 rounded-full border border-white/10 bg-black/50 backdrop-blur-md hover:bg-white hover:text-black transition-all shadow-xl"><i data-lucide="chevron-left"></i></button>
@@ -269,12 +311,12 @@
             { id: '8', title: 'بوست مبتكر', category: 'social', desc: 'محتوى يبرز هوية البراند ويعزز من قيمته الرقمية.', img: 'https://i.postimg.cc/wTNsXyJw/Whats-App-Image-2026-03-11-at-9-33-31-AM-(2).jpg' },
             { id: '9', title: 'بوست مبتكر', category: 'social', desc: 'تصميم تفاعلي يركز على جذب المتابعين والمشاركة.', img: 'https://i.postimg.cc/fy9kfp3T/Whats-App-Image-2026-03-11-at-9-33-28-AM.jpg' },
             { id: '10', title: 'بوست مبتكر ', category: 'social', desc: 'مزيج من الإبداع والوضوح البصري لجذب الانتباه.', img: 'https://i.postimg.cc/gjZHQGtc/Whats-App-Image-2026-03-11-at-9-33-27-AM.jpg' },
-         { id: '11', title: 'تصميم لوجو ', category: 'logo', desc: 'لوجو مبتكر يعكس هوية البراند بشكل احترافي وجذاب.', img: 'https://i.postimg.cc/4dMrpNhC/Whats-App-Image-2026-03-11-at-5-37-52-AM-(1).jpg' },
-    { id: '12', title: 'تصميم لوجو ', category: 'logo', desc: 'تصميم فريد يجمع بين البساطة والتميز البصري للعلامة التجارية.', img: 'https://i.postimg.cc/50jhHFyY/Whats-App-Image-2026-03-11-at-5-37-51-AM-(1).jpg' },
-    { id: '13', title: 'تصميم لوجو ', category: 'logo', desc: 'لوجو يعكس الاحترافية ويترك انطباعًا قويًا لدى العملاء.', img: 'https://i.postimg.cc/TPk8Ycd8/Whats-App-Image-2026-03-11-at-5-37-52-AM.jpg' },
-    { id: '14', title: 'تصميم لوجو ', category: 'logo', desc: 'لوجو حديث ومتناسق يعزز من هوية العلامة التجارية.', img: 'https://i.postimg.cc/rwNX7k7R/Whats-App-Image-2026-03-11-at-5-37-51-AM.jpg' },
-          { id: '15', title: 'تصميم واجهة ', category: 'uiux', desc: 'واجهة مستخدم حديثة توفر تجربة سلسة وجذابة للمستخدمين.', img: 'https://i.postimg.cc/4xB2zNr0/Whats-App-Image-2026-03-11-at-5-56-57-AM.jpg' },
-          { id: '16', title: 'تصميم واجهة ', category: 'uiux', desc: 'تصميم يركز على سهولة التفاعل وتقديم تجربة مستخدم مميزة.', img: 'https://i.postimg.cc/fRwgt0gX/Whats-App-Image-2026-03-11-at-9-33-27-AM-(1).jpg' }, 
+            { id: '11', title: 'تصميم لوجو ', category: 'logo', desc: 'لوجو مبتكر يعكس هوية البراند بشكل احترافي وجذاب.', img: 'https://i.postimg.cc/4dMrpNhC/Whats-App-Image-2026-03-11-at-5-37-52-AM-(1).jpg' },
+            { id: '12', title: 'تصميم لوجو ', category: 'logo', desc: 'تصميم فريد يجمع بين البساطة والتميز البصري للعلامة التجارية.', img: 'https://i.postimg.cc/50jhHFyY/Whats-App-Image-2026-03-11-at-5-37-51-AM-(1).jpg' },
+            { id: '13', title: 'تصميم لوجو ', category: 'logo', desc: 'لوجو يعكس الاحترافية ويترك انطباعًا قويًا لدى العملاء.', img: 'https://i.postimg.cc/TPk8Ycd8/Whats-App-Image-2026-03-11-at-5-37-52-AM.jpg' },
+            { id: '14', title: 'تصميم لوجو ', category: 'logo', desc: 'لوجو حديث ومتناسق يعزز من هوية العلامة التجارية.', img: 'https://i.postimg.cc/rwNX7k7R/Whats-App-Image-2026-03-11-at-5-37-51-AM.jpg' },
+            { id: '15', title: 'تصميم واجهة ', category: 'uiux', desc: 'واجهة مستخدم حديثة توفر تجربة سلسة وجذابة للمستخدمين.', img: 'https://i.postimg.cc/4xB2zNr0/Whats-App-Image-2026-03-11-at-5-56-57-AM.jpg' },
+            { id: '16', title: 'تصميم واجهة ', category: 'uiux', desc: 'تصميم يركز على سهولة التفاعل وتقديم تجربة مستخدم مميزة.', img: 'https://i.postimg.cc/fRwgt0gX/Whats-App-Image-2026-03-11-at-9-33-27-AM-(1).jpg' }, 
         ];
         
         let currentRotation = 0;
@@ -285,6 +327,15 @@
             lucide.createIcons(); 
             renderCarousel(); 
             window.addEventListener('resize', renderCarousel);
+
+            // إخفاء الـ Preloader بعد التحميل
+            setTimeout(() => {
+                const loader = document.getElementById('preloader');
+                if (loader) {
+                    loader.style.opacity = '0';
+                    setTimeout(() => loader.style.visibility = 'hidden', 800);
+                }
+            }, 1200); 
         };
 
         function showTab(tabId) {
@@ -322,7 +373,6 @@
             const count = filtered.length || 1;
             const angleStep = 360 / count;
             
-            // تصغير نصف القطر (Radius) للحد الأدنى لجعل الصور متقاربة جداً
             const baseRadius = window.innerWidth < 768 ? 180 : 380;
             const extraSpacePerItem = window.innerWidth < 768 ? 20 : 40;
             const radius = baseRadius + (count > 5 ? (count - 5) * extraSpacePerItem : 0);
@@ -403,7 +453,8 @@
         }
 
         function closeModal() { 
-            document.getElementById('detailModal').classList.add('hidden'); 
+            const modal = document.getElementById('detailModal');
+            if (modal) modal.classList.add('hidden'); 
             document.body.style.overflow = 'auto';
         }
     </script>
