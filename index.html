@@ -207,89 +207,51 @@
         </div>
     </div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getFirestore, collection, doc, onSnapshot, setDoc, deleteDoc, updateDoc, increment, arrayUnion } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    <script>
+        // Local storage based system
+        let projects = JSON.parse(localStorage.getItem('my_portfolio_projects')) || [
+            { id: '1', title: 'هوية مطعم برجر', category: 'food', desc: 'تصميم هوية بصرية كاملة تشمل المنيو والشعار.', img: 'https://i.postimg.cc/kG5gC2K7/Screenshot-2026-02-01-134218.png', stars: 12, voters: [] },
+            { id: '2', title: 'حملة إعلانية', category: 'social', desc: 'تصميم بوستات سوشيال ميديا لشركة عقارات.', img: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&q=80&w=1000', stars: 25, voters: [] }
+        ];
 
-        // Configuration
-        const firebaseConfig = JSON.parse(__firebase_config);
+        let config = JSON.parse(localStorage.getItem('my_portfolio_config')) || {
+            whatsapp: '201234567890',
+            instagram: 'https://instagram.com/your_handle'
+        };
 
-        // Global Instances
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'mala-portfolio-2024';
-
-        let projects = [];
         let currentRotation = 0;
         let currentCategory = 'social';
         let imgBase64 = "";
         
+        // Admin role activation via ?role=admin
         const isAdmin = new URLSearchParams(window.location.search).get('role') === 'admin';
 
         window.onload = () => {
             lucide.createIcons();
             if(isAdmin) {
-                document.getElementById('adminIndicator').classList.remove('hidden');
-                document.getElementById('addProjectBtn').classList.remove('hidden');
+                const indicator = document.getElementById('adminIndicator');
+                const addBtn = document.getElementById('addProjectBtn');
+                if (indicator) indicator.classList.remove('hidden');
+                if (addBtn) addBtn.classList.remove('hidden');
             }
+            updateConfigUI();
+            renderCarousel();
         };
 
-        // Improved Authentication Logic to handle custom-token-mismatch
-        const initAuth = async () => {
-          try {
-              // Try Custom Token first if it exists
-              if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                try {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } catch (tokenError) {
-                    // If custom token fails (mismatch or expired), fallback to anonymous
-                    console.warn("Custom token failed, falling back to anonymous auth:", tokenError.message);
-                    await signInAnonymously(auth);
-                }
-              } else {
-                await signInAnonymously(auth);
-              }
-          } catch (error) {
-              console.error("Critical Auth Error:", error);
-          }
-        };
-
-        onAuthStateChanged(auth, user => {
-            if (user) {
-                initData(user);
-            }
-        });
-
-        initAuth();
-
-        function initData(user) {
-            if (!user) return;
-
-            // Fetch Projects - Always ensure we are using the correct path structure
-            const projectsRef = collection(db, 'artifacts', appId, 'public', 'data', 'projects');
-            onSnapshot(projectsRef, snap => {
-                projects = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-                renderCarousel();
-            }, (error) => console.error("Projects Listener Error:", error));
-
-            // Fetch Site Config
-            const contactRef = doc(db, 'artifacts', appId, 'public', 'data', 'site_config', 'contact');
-            onSnapshot(contactRef, snap => {
-                if(snap.exists()) {
-                    const d = snap.data();
-                    document.getElementById('whatsappLink').href = `https://wa.me/${d.whatsapp}`;
-                    document.getElementById('orderBtn').href = `https://wa.me/${d.whatsapp}`;
-                    document.getElementById('instaLink').href = d.instagram || '#';
-                }
-            }, (error) => console.error("Config Listener Error:", error));
+        function updateConfigUI() {
+            const waLink = document.getElementById('whatsappLink');
+            const ordBtn = document.getElementById('orderBtn');
+            const insLink = document.getElementById('instaLink');
+            if (waLink) waLink.href = `https://wa.me/${config.whatsapp}`;
+            if (ordBtn) ordBtn.href = `https://wa.me/${config.whatsapp}`;
+            if (insLink) insLink.href = config.instagram;
         }
 
-        // UI Handlers
         window.showTab = (tabId) => {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            const targetTab = document.getElementById(`tab-${tabId}`);
+            if (targetTab) targetTab.classList.remove('hidden');
+            
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 const isActive = btn.dataset.tab === tabId;
                 btn.classList.toggle('bg-white', isActive);
@@ -334,7 +296,8 @@
 
         window.rotateCarousel = (dir) => {
             const filtered = projects.filter(p => p.category === currentCategory);
-            const angleStep = filtered.length ? 360 / filtered.length : 0;
+            if (filtered.length === 0) return;
+            const angleStep = 360 / filtered.length;
             currentRotation += (dir * -angleStep);
             updateRotation();
         };
@@ -345,66 +308,65 @@
         }
 
         function openProject(p) {
-            if (!auth.currentUser) return;
-
             document.getElementById('modalImg').src = p.img;
             document.getElementById('modalTitle').innerText = p.title;
             document.getElementById('modalDesc').innerText = p.desc;
             
-            const hasVoted = p.voters?.includes(auth.currentUser.uid);
             const likeBtn = document.getElementById('likeBtn');
-            likeBtn.innerText = hasVoted ? 'تم التقييم بنجاح' : 'أعجبني التصميم';
-            likeBtn.disabled = !!hasVoted;
+            likeBtn.innerText = 'أعجبني التصميم';
+            likeBtn.disabled = false;
             likeBtn.onclick = () => handleLike(p.id);
 
+            const adminStats = document.getElementById('adminStats');
+            const delBtn = document.getElementById('delBtn');
+            
             if(isAdmin) {
-                document.getElementById('adminStats').classList.remove('hidden');
-                document.getElementById('delBtn').classList.remove('hidden');
+                if (adminStats) adminStats.classList.remove('hidden');
+                if (delBtn) delBtn.classList.remove('hidden');
                 document.getElementById('statLikes').innerText = p.stars || 0;
-                document.getElementById('delBtn').onclick = () => handleDelete(p.id);
+                delBtn.onclick = () => handleDelete(p.id);
             } else {
-                document.getElementById('adminStats').classList.add('hidden');
-                document.getElementById('delBtn').classList.add('hidden');
+                if (adminStats) adminStats.classList.add('hidden');
+                if (delBtn) delBtn.classList.add('hidden');
             }
 
             document.getElementById('detailModal').classList.remove('hidden');
         }
 
-        async function handleLike(id) {
-            if(!auth.currentUser) return;
-            const ref = doc(db, 'artifacts', appId, 'public', 'data', 'projects', id);
-            await updateDoc(ref, {
-                stars: increment(1),
-                voters: arrayUnion(auth.currentUser.uid)
-            });
-            closeModal('detailModal');
+        function handleLike(id) {
+            const idx = projects.findIndex(p => p.id === id);
+            if(idx !== -1) {
+                projects[idx].stars = (projects[idx].stars || 0) + 1;
+                saveData();
+                closeModal('detailModal');
+            }
         }
 
-        async function handleDelete(id) {
-            if(!isAdmin || !auth.currentUser) return;
+        function handleDelete(id) {
+            if(!isAdmin) return;
             if(!confirm('هل أنتِ متأكدة من حذف هذا المشروع؟')) return;
-            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'projects', id));
+            projects = projects.filter(p => p.id !== id);
+            saveData();
             closeModal('detailModal');
+            renderCarousel();
         }
 
         window.handleFile = (input) => {
-            const reader = new FileReader();
-            reader.onload = (e) => imgBase64 = e.target.result;
-            reader.readAsDataURL(input.files[0]);
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (e) => imgBase64 = e.target.result;
+                reader.readAsDataURL(input.files[0]);
+            }
         };
 
-        document.getElementById('addForm').onsubmit = async (e) => {
-            e.preventDefault();
-            if(!isAdmin || !auth.currentUser) return;
-            if(!imgBase64) return alert('برجاء اختيار صورة أولاً');
-            
-            const btn = e.target.querySelector('button[type="submit"]');
-            btn.disabled = true;
-            btn.innerText = "جاري الرفع...";
-            
-            const id = Date.now().toString();
-            try {
-                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'projects', id), {
+        const addForm = document.getElementById('addForm');
+        if (addForm) {
+            addForm.onsubmit = (e) => {
+                e.preventDefault();
+                if(!imgBase64) return;
+                
+                const newProject = {
+                    id: Date.now().toString(),
                     title: document.getElementById('pTitle').value,
                     category: document.getElementById('pCat').value,
                     desc: document.getElementById('pDesc').value,
@@ -412,24 +374,33 @@
                     stars: 0,
                     voters: [],
                     createdAt: Date.now()
-                });
+                };
+                
+                projects.push(newProject);
+                saveData();
                 closeModal('addModal');
-                document.getElementById('addForm').reset();
+                addForm.reset();
                 imgBase64 = "";
-            } catch (err) {
-                console.error("Upload Error:", err);
-            } finally {
-                btn.disabled = false;
-                btn.innerText = "نشر في المعرض";
-            }
-        };
+                renderCarousel();
+            };
+        }
 
-        window.closeModal = (id) => document.getElementById(id).classList.add('hidden');
+        function saveData() {
+            localStorage.setItem('my_portfolio_projects', JSON.stringify(projects));
+            localStorage.setItem('my_portfolio_config', JSON.stringify(config));
+        }
+
+        window.closeModal = (id) => {
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.add('hidden');
+        };
         
         window.addEventListener('scroll', () => {
             const header = document.getElementById('mainHeader');
-            if(window.scrollY > 50) header.classList.add('bg-black/80', 'backdrop-blur-2xl', 'py-4', 'border-b', 'border-white/5');
-            else header.classList.remove('bg-black/80', 'backdrop-blur-2xl', 'py-4', 'border-b', 'border-white/5');
+            if (header) {
+                if(window.scrollY > 50) header.classList.add('bg-black/80', 'backdrop-blur-2xl', 'py-4', 'border-b', 'border-white/5');
+                else header.classList.remove('bg-black/80', 'backdrop-blur-2xl', 'py-4', 'border-b', 'border-white/5');
+            }
         });
     </script>
 </body>
