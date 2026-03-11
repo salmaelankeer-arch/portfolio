@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | معرض أعمالي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Noto+Sans+Arabic:wght@100..900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --accent-purple: #9333ea;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Noto Sans Arabic', sans-serif;
+            overflow-x: hidden;
+        }
+        .playfair { font-family: 'Playfair Display', serif; }
+        
+        .perspective-container {
+            perspective: 2500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 600px;
+            width: 100%;
+            position: relative;
+        }
+        .carousel-3d {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @media (min-width: 768px) {
+            .carousel-3d { width: 450px; height: 600px; }
+        }
+        .carousel-item {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            border-radius: 2rem;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            cursor: pointer;
+            transition: filter 0.5s;
+        }
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            opacity: 0.4;
+            transition: all 0.5s;
+        }
+        .carousel-item:hover img {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-backdrop {
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .admin-form-input {
+            @apply w-full bg-white/5 border border-white/10 p-4 rounded-2xl outline-none focus:border-purple-500 transition-all text-sm;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="absolute top-[-15%] right-[-5%] w-[40%] h-[40%] bg-purple-900/10 rounded-full blur-[140px]"></div>
+        <div class="absolute bottom-[-10%] left-[-5%] w-[30%] h-[30%] bg-indigo-900/10 rounded-full blur-[120px]"></div>
+    </div>
+
+    <header id="mainHeader" class="fixed top-0 left-0 w-full z-50 px-6 md:px-16 py-6 transition-all duration-500">
+        <div class="max-w-[1600px] mx-auto flex justify-between items-center">
+            <div class="flex flex-col">
+                <span class="text-2xl md:text-3xl font-light tracking-tighter bg-gradient-to-r from-white via-neutral-400 to-neutral-600 bg-clip-text text-transparent playfair">
+                    My Portfolio
+                </span>
+                <div id="adminIndicator" class="hidden flex items-center gap-2 mt-1">
+                    <span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
+                    <span class="text-[9px] text-green-400 font-bold uppercase tracking-[0.2em]">وضع المصمم نشط</span>
+                </div>
+            </div>
+
+            <nav class="fixed bottom-8 left-1/2 -translate-x-1/2 md:relative md:bottom-auto md:left-auto md:translate-x-0 z-[100]">
+                <div class="bg-white/[0.03] border border-white/10 backdrop-blur-3xl rounded-full p-1.5 flex items-center gap-1 shadow-2xl">
+                    <button onclick="showTab('home')" class="nav-btn active px-5 py-2.5 rounded-full transition-all flex items-center gap-2 bg-white text-black" data-tab="home">
+                        <i data-lucide="home" class="w-4 h-4"></i> <span class="text-[10px] font-bold">الرئيسية</span>
+                    </button>
+                    <button onclick="showTab('graphic')" class="nav-btn px-5 py-2.5 rounded-full transition-all flex items-center gap-2 text-neutral-500" data-tab="graphic">
+                        <i data-lucide="palette" class="w-4 h-4"></i> <span class="text-[10px] font-bold hidden">أعمالي</span>
+                    </button>
+                    <button onclick="showTab('contact')" class="nav-btn px-5 py-2.5 rounded-full transition-all flex items-center gap-2 text-neutral-500" data-tab="contact">
+                        <i data-lucide="mail" class="w-4 h-4"></i> <span class="text-[10px] font-bold hidden">تواصل</span>
+                    </button>
+                </div>
+            </nav>
+
+            <div class="hidden md:flex gap-6 items-center">
+                <a href="#" id="instaLink" class="text-neutral-500 hover:text-purple-400 transition-all"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                <button onclick="showTab('contact')" class="text-[10px] font-bold tracking-[0.2em] uppercase border border-purple-500/30 px-6 py-2.5 rounded-full hover:bg-purple-600 transition-all">تحدث معي</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 pt-32 pb-32 px-6 max-w-7xl mx-auto min-h-screen flex flex-col justify-center">
+        <section id="tab-home" class="tab-content text-center flex flex-col items-center space-y-8 fade-in">
+            <h1 class="text-6xl md:text-[120px] font-extralight tracking-tighter leading-[0.85] text-white">
+                Elevating <br /> 
+                <span class="font-black italic text-neutral-800 hover:text-purple-500 transition-colors duration-1000">Visions</span>
+            </h1>
+            <p class="mt-8 text-neutral-400 max-w-2xl text-lg md:text-xl font-light leading-relaxed">
+                مصمم تجارب بصرية أؤمن بأن الأناقة تكمن في البساطة. أساعد العلامات التجارية على النمو من خلال تصاميم مدروسة تخاطب الوجدان.
+            </p>
+            <button onclick="showTab('graphic')" class="group relative mt-12 px-10 py-5 bg-transparent border border-purple-500/20 rounded-full overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-r from-purple-600 to-indigo-600 translate-y-[101%] group-hover:translate-y-0 transition-transform duration-500"></div>
+                <span class="relative z-10 text-xs font-black uppercase tracking-widest text-white">عرض المعرض الفني</span>
+            </button>
+        </section>
+
+        <section id="tab-graphic" class="tab-content hidden flex-col items-center w-full fade-in">
+            <div class="flex gap-8 mb-20 overflow-x-auto no-scrollbar pb-4 items-center w-full justify-center">
+                <button onclick="filterCategory('social')" class="cat-btn text-[11px] font-black uppercase tracking-[0.3em] text-white border-b-2 border-purple-500 pb-2" data-cat="social">سوشيال ميديا</button>
+                <button onclick="filterCategory('logo')" class="cat-btn text-[11px] font-black uppercase tracking-[0.3em] text-neutral-600 hover:text-neutral-300 pb-2" data-cat="logo">هويات بصرية</button>
+                <button onclick="filterCategory('food')" class="cat-btn text-[11px] font-black uppercase tracking-[0.3em] text-neutral-600 hover:text-neutral-300 pb-2" data-cat="food">مطاعم</button>
+                <button id="addProjectBtn" onclick="document.getElementById('addModal').classList.remove('hidden')" class="hidden p-2.5 bg-purple-600 rounded-full shadow-lg hover:bg-purple-500 transition-all"><i data-lucide="plus" class="w-5 h-5"></i></button>
+            </div>
+
+            <div class="perspective-container">
+                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-between z-[60] w-full max-w-5xl px-4 pointer-events-none">
+                    <button onclick="rotateCarousel(-1)" class="p-5 rounded-full bg-white/5 backdrop-blur-xl border border-white/10 pointer-events-auto hover:bg-purple-600 transition-all"><i data-lucide="chevron-left"></i></button>
+                    <button onclick="rotateCarousel(1)" class="p-5 rounded-full bg-white/5 backdrop-blur-xl border border-white/10 pointer-events-auto hover:bg-purple-600 transition-all"><i data-lucide="chevron-right"></i></button>
+                </div>
+                <div id="carousel" class="carousel-3d"></div>
+            </div>
+        </section>
+
+        <section id="tab-contact" class="tab-content hidden max-w-2xl mx-auto w-full text-center py-20 fade-in">
+            <h2 class="text-5xl md:text-8xl font-thin tracking-tighter mb-12 playfair">Let's talk.</h2>
+            <div class="flex flex-col gap-6 items-center">
+                <a id="whatsappLink" href="#" target="_blank" class="group w-full md:w-auto px-12 py-8 bg-green-600/10 border border-green-500/20 rounded-[2.5rem] flex items-center justify-center gap-8 hover:bg-green-600 transition-all">
+                    <i data-lucide="message-circle" class="w-8 h-8 text-green-500 group-hover:text-white"></i>
+                    <span class="text-xl md:text-3xl font-light">WhatsApp</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <div id="addModal" class="fixed inset-0 z-[300] hidden flex items-center justify-center p-6 modal-backdrop">
+        <div class="bg-[#0a0a0a] border border-white/10 p-8 rounded-[2.5rem] max-w-md w-full relative shadow-2xl">
+            <button onclick="closeModal('addModal')" class="absolute top-6 left-6 p-2 text-neutral-500 hover:text-white"><i data-lucide="x"></i></button>
+            <h3 class="text-xl font-bold mb-6 text-center">إضافة عمل جديد</h3>
+            <form id="addForm" class="space-y-4">
+                <input id="pTitle" type="text" placeholder="اسم المشروع" class="admin-form-input" required>
+                <select id="pCat" class="admin-form-input appearance-none">
+                    <option value="social">سوشيال ميديا</option>
+                    <option value="logo">هوية بصرية</option>
+                    <option value="food">مطاعم</option>
+                </select>
+                <div class="flex gap-2">
+                    <button type="button" onclick="document.getElementById('pImg').click()" class="flex-1 py-4 bg-white/5 border border-dashed border-white/20 rounded-2xl text-[10px] font-bold uppercase hover:border-purple-500">اختر الصورة</button>
+                    <input type="file" id="pImg" class="hidden" onchange="handleFile(this)">
+                </div>
+                <textarea id="pDesc" placeholder="وصف موجز للمشروع" rows="3" class="admin-form-input" required></textarea>
+                <button type="submit" class="w-full py-5 bg-purple-600 text-white rounded-2xl font-black uppercase text-xs tracking-widest shadow-lg hover:bg-purple-500">نشر في المعرض</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="detailModal" class="fixed inset-0 z-[200] hidden flex items-center justify-center p-4 modal-backdrop">
+        <div class="max-w-[1200px] w-full h-[90vh] bg-[#080808] rounded-[3rem] border border-white/5 overflow-hidden flex flex-col lg:flex-row relative">
+            <button onclick="closeModal('detailModal')" class="absolute top-8 right-8 z-[210] p-4 bg-white/5 rounded-full hover:bg-purple-600 transition-all"><i data-lucide="x"></i></button>
+            <div class="lg:w-2/3 h-1/2 lg:h-full">
+                <img id="modalImg" src="" class="w-full h-full object-cover" alt="">
+            </div>
+            <div class="lg:w-1/3 p-10 flex flex-col justify-center text-right space-y-6">
+                <h2 id="modalTitle" class="text-3xl md:text-5xl font-light"></h2>
+                <p id="modalDesc" class="text-neutral-400"></p>
+                
+                <div id="adminStats" class="hidden p-4 bg-white/5 rounded-2xl border border-white/10 flex justify-between items-center">
+                    <span class="text-[10px] font-bold text-purple-400 uppercase tracking-widest">عدد الإعجابات:</span>
+                    <span id="statLikes" class="text-2xl font-black">0</span>
+                </div>
+
+                <div class="flex flex-col gap-3 pt-6">
+                    <button id="likeBtn" class="w-full py-5 rounded-full text-[10px] font-black uppercase tracking-widest bg-white text-black hover:bg-purple-500 hover:text-white transition-all">أعجبني التصميم</button>
+                    <a id="orderBtn" href="#" target="_blank" class="w-full py-5 bg-purple-600 text-white text-[10px] font-black uppercase rounded-full text-center">اطلب مشروعك الآن</a>
+                    <button id="delBtn" class="hidden w-full py-3 text-red-500 text-[10px] font-bold uppercase tracking-widest hover:underline">حذف هذا المشروع</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getFirestore, collection, doc, onSnapshot, setDoc, deleteDoc, updateDoc, increment, arrayUnion } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+        // Configuration
+        const firebaseConfig = JSON.parse(__firebase_config);
+
+        // Global Instances
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'mala-portfolio-2024';
+
+        let projects = [];
+        let currentRotation = 0;
+        let currentCategory = 'social';
+        let imgBase64 = "";
+        
+        const isAdmin = new URLSearchParams(window.location.search).get('role') === 'admin';
+
+        window.onload = () => {
+            lucide.createIcons();
+            if(isAdmin) {
+                document.getElementById('adminIndicator').classList.remove('hidden');
+                document.getElementById('addProjectBtn').classList.remove('hidden');
+            }
+        };
+
+        // Improved Authentication Logic to handle custom-token-mismatch
+        const initAuth = async () => {
+          try {
+              // Try Custom Token first if it exists
+              if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                try {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } catch (tokenError) {
+                    // If custom token fails (mismatch or expired), fallback to anonymous
+                    console.warn("Custom token failed, falling back to anonymous auth:", tokenError.message);
+                    await signInAnonymously(auth);
+                }
+              } else {
+                await signInAnonymously(auth);
+              }
+          } catch (error) {
+              console.error("Critical Auth Error:", error);
+          }
+        };
+
+        onAuthStateChanged(auth, user => {
+            if (user) {
+                initData(user);
+            }
+        });
+
+        initAuth();
+
+        function initData(user) {
+            if (!user) return;
+
+            // Fetch Projects - Always ensure we are using the correct path structure
+            const projectsRef = collection(db, 'artifacts', appId, 'public', 'data', 'projects');
+            onSnapshot(projectsRef, snap => {
+                projects = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderCarousel();
+            }, (error) => console.error("Projects Listener Error:", error));
+
+            // Fetch Site Config
+            const contactRef = doc(db, 'artifacts', appId, 'public', 'data', 'site_config', 'contact');
+            onSnapshot(contactRef, snap => {
+                if(snap.exists()) {
+                    const d = snap.data();
+                    document.getElementById('whatsappLink').href = `https://wa.me/${d.whatsapp}`;
+                    document.getElementById('orderBtn').href = `https://wa.me/${d.whatsapp}`;
+                    document.getElementById('instaLink').href = d.instagram || '#';
+                }
+            }, (error) => console.error("Config Listener Error:", error));
+        }
+
+        // UI Handlers
+        window.showTab = (tabId) => {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const isActive = btn.dataset.tab === tabId;
+                btn.classList.toggle('bg-white', isActive);
+                btn.classList.toggle('text-black', isActive);
+                btn.classList.toggle('text-neutral-500', !isActive);
+                const span = btn.querySelector('span');
+                if (span) span.classList.toggle('hidden', !isActive);
+            });
+        };
+
+        window.filterCategory = (cat) => {
+            currentCategory = cat;
+            currentRotation = 0;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                const isActive = btn.dataset.cat === cat;
+                btn.classList.toggle('text-white', isActive);
+                btn.classList.toggle('border-purple-500', isActive);
+                btn.classList.toggle('text-neutral-600', !isActive);
+            });
+            renderCarousel();
+        };
+
+        function renderCarousel() {
+            const container = document.getElementById('carousel');
+            if (!container) return;
+            const filtered = projects.filter(p => p.category === currentCategory);
+            container.innerHTML = '';
+            
+            const angleStep = filtered.length ? 360 / filtered.length : 0;
+            const translateZ = window.innerWidth < 768 ? 280 : 520;
+
+            filtered.forEach((p, i) => {
+                const item = document.createElement('div');
+                item.className = 'carousel-item';
+                item.style.transform = `rotateY(${i * angleStep}deg) translateZ(${translateZ}px)`;
+                item.innerHTML = `<img src="${p.img || ''}" alt="">`;
+                item.onclick = () => openProject(p);
+                container.appendChild(item);
+            });
+            updateRotation();
+        }
+
+        window.rotateCarousel = (dir) => {
+            const filtered = projects.filter(p => p.category === currentCategory);
+            const angleStep = filtered.length ? 360 / filtered.length : 0;
+            currentRotation += (dir * -angleStep);
+            updateRotation();
+        };
+
+        function updateRotation() {
+            const carousel = document.getElementById('carousel');
+            if (carousel) carousel.style.transform = `rotateY(${currentRotation}deg)`;
+        }
+
+        function openProject(p) {
+            if (!auth.currentUser) return;
+
+            document.getElementById('modalImg').src = p.img;
+            document.getElementById('modalTitle').innerText = p.title;
+            document.getElementById('modalDesc').innerText = p.desc;
+            
+            const hasVoted = p.voters?.includes(auth.currentUser.uid);
+            const likeBtn = document.getElementById('likeBtn');
+            likeBtn.innerText = hasVoted ? 'تم التقييم بنجاح' : 'أعجبني التصميم';
+            likeBtn.disabled = !!hasVoted;
+            likeBtn.onclick = () => handleLike(p.id);
+
+            if(isAdmin) {
+                document.getElementById('adminStats').classList.remove('hidden');
+                document.getElementById('delBtn').classList.remove('hidden');
+                document.getElementById('statLikes').innerText = p.stars || 0;
+                document.getElementById('delBtn').onclick = () => handleDelete(p.id);
+            } else {
+                document.getElementById('adminStats').classList.add('hidden');
+                document.getElementById('delBtn').classList.add('hidden');
+            }
+
+            document.getElementById('detailModal').classList.remove('hidden');
+        }
+
+        async function handleLike(id) {
+            if(!auth.currentUser) return;
+            const ref = doc(db, 'artifacts', appId, 'public', 'data', 'projects', id);
+            await updateDoc(ref, {
+                stars: increment(1),
+                voters: arrayUnion(auth.currentUser.uid)
+            });
+            closeModal('detailModal');
+        }
+
+        async function handleDelete(id) {
+            if(!isAdmin || !auth.currentUser) return;
+            if(!confirm('هل أنتِ متأكدة من حذف هذا المشروع؟')) return;
+            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'projects', id));
+            closeModal('detailModal');
+        }
+
+        window.handleFile = (input) => {
+            const reader = new FileReader();
+            reader.onload = (e) => imgBase64 = e.target.result;
+            reader.readAsDataURL(input.files[0]);
+        };
+
+        document.getElementById('addForm').onsubmit = async (e) => {
+            e.preventDefault();
+            if(!isAdmin || !auth.currentUser) return;
+            if(!imgBase64) return alert('برجاء اختيار صورة أولاً');
+            
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            btn.innerText = "جاري الرفع...";
+            
+            const id = Date.now().toString();
+            try {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'projects', id), {
+                    title: document.getElementById('pTitle').value,
+                    category: document.getElementById('pCat').value,
+                    desc: document.getElementById('pDesc').value,
+                    img: imgBase64,
+                    stars: 0,
+                    voters: [],
+                    createdAt: Date.now()
+                });
+                closeModal('addModal');
+                document.getElementById('addForm').reset();
+                imgBase64 = "";
+            } catch (err) {
+                console.error("Upload Error:", err);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "نشر في المعرض";
+            }
+        };
+
+        window.closeModal = (id) => document.getElementById(id).classList.add('hidden');
+        
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('mainHeader');
+            if(window.scrollY > 50) header.classList.add('bg-black/80', 'backdrop-blur-2xl', 'py-4', 'border-b', 'border-white/5');
+            else header.classList.remove('bg-black/80', 'backdrop-blur-2xl', 'py-4', 'border-b', 'border-white/5');
+        });
+    </script>
+</body>
+</html>
