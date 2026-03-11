@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mala Portfolio | Elevating Visions</title>
+    <title>MY Portfolio | Elevating Visions</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- استدعاء خطوط عربية عصرية ومميزة -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=IBM+Plex+Sans+Arabic:wght@300;500;700&display=swap" rel="stylesheet">
@@ -28,7 +28,6 @@
             font-family: 'Cairo', sans-serif;
         }
 
-        /* تأثير التدرج لاسم Mala Portfolio */
         .brand-gradient {
             background: linear-gradient(135deg, #fff 30%, var(--accent-purple) 100%);
             -webkit-background-clip: text;
@@ -37,7 +36,6 @@
             letter-spacing: -0.02em;
         }
 
-        /* خلفية متوهجة ناعمة */
         .bg-glow {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -46,7 +44,6 @@
             z-index: -1;
         }
 
-        /* الهيدر الزجاجي المودرن */
         .glass-nav {
             background: rgba(10, 10, 10, 0.6);
             backdrop-filter: blur(20px);
@@ -72,7 +69,6 @@
             box-shadow: 0 4px 15px rgba(255,255,255,0.1);
         }
 
-        /* Hero Title Style */
         .hero-title {
             font-size: clamp(4rem, 12vw, 10rem);
             line-height: 0.8;
@@ -92,22 +88,23 @@
             margin-top: 10px;
         }
 
-        /* 3D Carousel */
+        /* 3D Carousel Enhanced */
         .perspective-container {
-            perspective: 2500px;
-            height: 600px;
+            perspective: 2000px;
+            height: 550px;
             width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
+            overflow: visible;
         }
         .carousel-3d {
             position: relative;
-            width: 320px;
-            height: 450px;
+            width: 280px;
+            height: 400px;
             transform-style: preserve-3d;
-            transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
             pointer-events: none;
         }
         .carousel-item {
@@ -115,27 +112,37 @@
             inset: 0;
             transform-style: preserve-3d;
             pointer-events: auto !important;
-            transition: 0.8s;
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
             cursor: pointer;
         }
         .card-face {
             position: absolute;
             inset: 0;
             backface-visibility: hidden;
-            border-radius: 32px;
+            border-radius: 24px;
             overflow: hidden;
             border: 1px solid var(--glass-border);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            box-shadow: 0 15px 35px -8px rgba(0, 0, 0, 0.5);
+            transition: all 0.5s ease;
         }
         .card-face.back { transform: rotateY(180deg); }
         .carousel-item img { 
             width: 100%; height: 100%; object-fit: cover; 
-            filter: brightness(0.7); 
             transition: 0.5s;
         }
-        .carousel-item:hover img { filter: brightness(1); }
 
-        /* الأزرار الدائرية الزجاجية */
+        /* تأثير العمق المطور */
+        .carousel-item.far-away {
+            opacity: 0.1;
+            filter: blur(4px) grayscale(0.2);
+            pointer-events: none !important;
+            transform: scale(0.9) !important;
+        }
+        .carousel-item.side-view {
+            opacity: 0.6;
+            filter: blur(1px);
+        }
+
         .btn-modern {
             background: rgba(255,255,255,0.03);
             border: 1px solid var(--glass-border);
@@ -155,12 +162,27 @@
             box-shadow: 0 15px 30px rgba(255,255,255,0.1);
         }
 
-        /* Modal Glass Effect */
         .glass-modal {
             background: rgba(8, 8, 8, 0.85);
             backdrop-filter: blur(40px);
             border: 1px solid var(--glass-border);
             border-radius: 40px;
+        }
+
+        .cat-btn {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .cat-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 2px;
+            background: var(--accent-purple);
+            border-radius: 2px;
         }
     </style>
 </head>
@@ -169,12 +191,12 @@
     <div class="bg-glow"></div>
 
     <header class="fixed top-0 left-0 w-full z-[100] px-8 py-8 flex justify-between items-center">
-        <div class="text-2xl brand-gradient title-font">MY Portfolio</div>
+        <div class="text-2xl brand-gradient title-font">Mala Portfolio</div>
         
         <div class="glass-nav flex gap-1">
             <button onclick="showTab('home')" id="btn-home" class="nav-link active"><i data-lucide="home" size="16"></i> الرئيسية</button>
-            <button onclick="showTab('graphic')" id="btn-graphic" class="nav-link text-neutral-400"><i data-lucide="palette" size="16"></i></button>
-            <button onclick="showTab('contact')" id="btn-contact" class="nav-link text-neutral-400"><i data-lucide="mail" size="16"></i></button>
+            <button onclick="showTab('graphic')" id="btn-graphic" class="nav-link text-neutral-400"><i data-lucide="palette" size="16"></i> الأعمال</button>
+            <button onclick="showTab('contact')" id="btn-contact" class="nav-link text-neutral-400"><i data-lucide="mail" size="16"></i> تواصل</button>
         </div>
 
         <div class="flex items-center gap-6">
@@ -198,14 +220,16 @@
 
         <!-- Gallery Section -->
         <section id="tab-graphic" class="hidden min-h-screen pt-40 flex flex-col items-center">
-            <div class="flex gap-12 mb-20">
+            <div class="flex flex-wrap justify-center gap-8 mb-20 px-4">
                 <button onclick="filterCategory('social')" class="cat-btn active font-bold text-xs tracking-[0.3em] uppercase text-white" data-cat="social">Social Media</button>
-                <button onclick="filterCategory('logo')" class="cat-btn font-bold text-xs tracking-[0.3em] uppercase text-neutral-600 hover:text-white transition-colors" data-cat="logo">Identities</button>
-            </div>
+                <button onclick="filterCategory('logo')" class="cat-btn font-bold text-xs tracking-[0.3em] uppercase text-neutral-600 hover:text-white transition-colors" data-cat="logo">Identities</button>  
+               <button onclick="filterCategory('uiux')" class="cat-btn font-bold text-xs tracking-[0.3em] uppercase text-neutral-600 hover:text-white transition-colors" data-cat="uiux">UI/UX</button>
+             <button onclick="filterCategory('prints')" class="cat-btn font-bold text-xs tracking-[0.3em] uppercase text-neutral-600 hover:text-white transition-colors" data-cat="prints">Printed Materials</button>        
+             </div>
 
             <div class="perspective-container">
-                <button onclick="rotateCarousel(-1)" class="absolute left-6 lg:left-12 z-[200] p-5 rounded-full border border-white/10 hover:bg-white hover:text-black transition-all"><i data-lucide="chevron-left"></i></button>
-                <button onclick="rotateCarousel(1)" class="absolute right-6 lg:right-12 z-[200] p-5 rounded-full border border-white/10 hover:bg-white hover:text-black transition-all"><i data-lucide="chevron-right"></i></button>
+                <button onclick="rotateCarousel(-1)" class="absolute left-6 lg:left-12 z-[200] p-5 rounded-full border border-white/10 bg-black/50 backdrop-blur-md hover:bg-white hover:text-black transition-all shadow-xl"><i data-lucide="chevron-left"></i></button>
+                <button onclick="rotateCarousel(1)" class="absolute right-6 lg:right-12 z-[200] p-5 rounded-full border border-white/10 bg-black/50 backdrop-blur-md hover:bg-white hover:text-black transition-all shadow-xl"><i data-lucide="chevron-right"></i></button>
                 <div id="carousel" class="carousel-3d"></div>
             </div>
         </section>
@@ -235,46 +259,51 @@
 
     <script>
         const projects = [
-            { id: '1', title: 'حملة إعلانية إبداعية', category: 'social', desc: 'بوستات سوشيال ميديا مبتكرة تعكس هوية البراند بدقة وتجذب الانتباه.', img: 'https://i.postimg.cc/25CRXrhR/Whats-App-Image-2026-03-11-at-5-36-56-AM-(2).jpg' },
+            { id: '1', title: 'حملة إعلانية إبداعية', category: 'social', desc: 'بوستات سوشيال ميديا مبتكرة تعكس هوية البراند بدقة وتجذب الانتباه.', img: 'https://i.postimg.cc/RZFxrfRf/Whats-App-Image-2026-03-11-at-9-46-56-AM.jpg' },
             { id: '2', title: 'تصميم بصري حديث', category: 'social', desc: 'تجربة بصرية متكاملة تعتمد على تناسق الألوان والخطوط العصرية.', img: 'https://i.postimg.cc/wM8SLzqM/Whats-App-Image-2026-03-11-at-5-36-56-AM.jpg' },
             { id: '3', title: 'توازن الألوان', category: 'social', desc: 'دمج العناصر الفنية لخلق توازن بصري مريح ومحفز للجمهور.', img: 'https://i.postimg.cc/15Mj5wqs/Whats-App-Image-2026-03-11-at-5-36-56-AM-(1).jpg' },
             { id: '4', title: 'هوية رقمية', category: 'social', desc: 'بناء هوية قوية على منصات التواصل تعزز من قيمة العلامة التجارية.', img: 'https://i.postimg.cc/X781sdN6/Whats-App-Image-2026-03-11-at-5-36-55-AM.jpg' },
+            { id: '5', title: 'بوست مبتكر ', category: 'social', desc: 'تصميم جذاب يعكس هوية البراند ويشد انتباه المتابعين.', img: 'https://i.postimg.cc/vBwKm6rF/Whats-App-Image-2026-03-11-at-9-33-31-AM-(1).jpg' },
+            { id: '6', title: 'بوست مبتكر', category: 'social', desc: 'بوست بصري متناسق يجمع بين الألوان والخطوط العصرية.', img: 'https://i.postimg.cc/wTRDwbK0/Whats-App-Image-2026-03-11-at-9-33-31-AM.jpg' },
+            { id: '7', title: 'بوست مبتكر', category: 'social', desc: 'تصميم يخلق توازن بصري مريح ويحفز التفاعل.', img: 'https://i.postimg.cc/ydNZcLX3/Whats-App-Image-2026-03-11-at-9-33-31-AM-(3).jpg' },
+            { id: '8', title: 'بوست مبتكر', category: 'social', desc: 'محتوى يبرز هوية البراند ويعزز من قيمته الرقمية.', img: 'https://i.postimg.cc/wTNsXyJw/Whats-App-Image-2026-03-11-at-9-33-31-AM-(2).jpg' },
+            { id: '9', title: 'بوست مبتكر', category: 'social', desc: 'تصميم تفاعلي يركز على جذب المتابعين والمشاركة.', img: 'https://i.postimg.cc/fy9kfp3T/Whats-App-Image-2026-03-11-at-9-33-28-AM.jpg' },
+            { id: '10', title: 'بوست مبتكر ', category: 'social', desc: 'مزيج من الإبداع والوضوح البصري لجذب الانتباه.', img: 'https://i.postimg.cc/gjZHQGtc/Whats-App-Image-2026-03-11-at-9-33-27-AM.jpg' },
+         { id: '11', title: 'تصميم لوجو ', category: 'logo', desc: 'لوجو مبتكر يعكس هوية البراند بشكل احترافي وجذاب.', img: 'https://i.postimg.cc/4dMrpNhC/Whats-App-Image-2026-03-11-at-5-37-52-AM-(1).jpg' },
+    { id: '12', title: 'تصميم لوجو ', category: 'logo', desc: 'تصميم فريد يجمع بين البساطة والتميز البصري للعلامة التجارية.', img: 'https://i.postimg.cc/50jhHFyY/Whats-App-Image-2026-03-11-at-5-37-51-AM-(1).jpg' },
+    { id: '13', title: 'تصميم لوجو ', category: 'logo', desc: 'لوجو يعكس الاحترافية ويترك انطباعًا قويًا لدى العملاء.', img: 'https://i.postimg.cc/TPk8Ycd8/Whats-App-Image-2026-03-11-at-5-37-52-AM.jpg' },
+    { id: '14', title: 'تصميم لوجو ', category: 'logo', desc: 'لوجو حديث ومتناسق يعزز من هوية العلامة التجارية.', img: 'https://i.postimg.cc/rwNX7k7R/Whats-App-Image-2026-03-11-at-5-37-51-AM.jpg' },
+          { id: '15', title: 'تصميم واجهة ', category: 'uiux', desc: 'واجهة مستخدم حديثة توفر تجربة سلسة وجذابة للمستخدمين.', img: 'https://i.postimg.cc/4xB2zNr0/Whats-App-Image-2026-03-11-at-5-56-57-AM.jpg' },
+          { id: '16', title: 'تصميم واجهة ', category: 'uiux', desc: 'تصميم يركز على سهولة التفاعل وتقديم تجربة مستخدم مميزة.', img: 'https://i.postimg.cc/fRwgt0gX/Whats-App-Image-2026-03-11-at-9-33-27-AM-(1).jpg' }, 
         ];
-
+        
         let currentRotation = 0;
         let currentCategory = 'social';
+        let currentIndex = 0;
 
         window.onload = () => { 
             lucide.createIcons(); 
             renderCarousel(); 
+            window.addEventListener('resize', renderCarousel);
         };
 
         function showTab(tabId) {
-            // إخفاء جميع الأقسام
             const sections = document.querySelectorAll('section');
             sections.forEach(s => s.classList.add('hidden'));
-            
-            // إظهار القسم المطلوب
             const targetSection = document.getElementById(`tab-${tabId}`);
-            if (targetSection) {
-                targetSection.classList.remove('hidden');
-            }
+            if (targetSection) targetSection.classList.remove('hidden');
             
-            // تحديث حالة الأزرار في القائمة
-            const navLinks = document.querySelectorAll('.nav-link');
-            navLinks.forEach(btn => {
-                if (btn.id === `btn-${tabId}`) {
-                    btn.classList.add('active');
-                    btn.classList.remove('text-neutral-400');
-                } else {
-                    btn.classList.remove('active');
-                    btn.classList.add('text-neutral-400');
-                }
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                const isActive = btn.id === `btn-${tabId}`;
+                btn.classList.toggle('active', isActive);
+                btn.classList.toggle('text-neutral-400', !isActive);
             });
         }
 
         function filterCategory(cat) {
             currentCategory = cat;
+            currentIndex = 0;
+            currentRotation = 0;
             document.querySelectorAll('.cat-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.cat === cat);
                 btn.classList.toggle('text-white', btn.dataset.cat === cat);
@@ -292,34 +321,76 @@
             
             const count = filtered.length || 1;
             const angleStep = 360 / count;
-            const radius = window.innerWidth < 768 ? 220 : 450;
+            
+            // تصغير نصف القطر (Radius) للحد الأدنى لجعل الصور متقاربة جداً
+            const baseRadius = window.innerWidth < 768 ? 180 : 380;
+            const extraSpacePerItem = window.innerWidth < 768 ? 20 : 40;
+            const radius = baseRadius + (count > 5 ? (count - 5) * extraSpacePerItem : 0);
 
             filtered.forEach((p, i) => {
                 const item = document.createElement('div');
                 item.className = 'carousel-item';
+                item.dataset.index = i;
                 const rot = i * angleStep;
                 item.style.transform = `rotateY(${rot}deg) translateZ(${radius}px)`;
                 item.innerHTML = `
-                    <div class="card-face front"><img src="${p.img}"></div>
-                    <div class="card-face back"><img src="${p.img}"></div>
+                    <div class="card-face front"><img src="${p.img}" loading="lazy"></div>
+                    <div class="card-face back"><img src="${p.img}" loading="lazy"></div>
                 `;
-                item.onclick = () => openProject(p);
+                item.onclick = () => {
+                    if (currentIndex !== i) {
+                        const count = projects.filter(p => p.category === currentCategory).length;
+                        let diff = i - currentIndex;
+                        if (diff > count / 2) diff -= count;
+                        if (diff < -count / 2) diff += count;
+                        rotateCarousel(diff);
+                    } else {
+                        openProject(p);
+                    }
+                };
                 container.appendChild(item);
             });
-            currentRotation = 0;
-            updateRotation();
+            
+            updateCarouselState();
         }
 
         function rotateCarousel(dir) {
-            const count = projects.filter(p => p.category === currentCategory).length;
+            const filtered = projects.filter(p => p.category === currentCategory);
+            const count = filtered.length;
             if (count === 0) return;
+            
+            currentIndex = (currentIndex + dir + count) % count;
             currentRotation -= dir * (360 / count);
-            updateRotation();
+            
+            updateCarouselState();
         }
 
-        function updateRotation() {
+        function updateCarouselState() {
             const carousel = document.getElementById('carousel');
             if(carousel) carousel.style.transform = `rotateY(${currentRotation}deg)`;
+            
+            const items = document.querySelectorAll('.carousel-item');
+            const count = items.length;
+            
+            items.forEach((item) => {
+                const index = parseInt(item.dataset.index);
+                let diff = Math.abs(index - currentIndex);
+                if (diff > count / 2) diff = count - diff;
+
+                item.classList.remove('far-away', 'side-view');
+                
+                if (diff === 0) {
+                    item.style.zIndex = "50";
+                    item.style.opacity = "1";
+                    item.style.filter = "blur(0px)";
+                } else if (diff === 1) {
+                    item.classList.add('side-view');
+                    item.style.zIndex = "20";
+                } else {
+                    item.classList.add('far-away');
+                    item.style.zIndex = "1";
+                }
+            });
         }
 
         function openProject(p) {
@@ -328,10 +399,12 @@
             document.getElementById('modalDesc').innerText = p.desc;
             document.getElementById('modalWa').href = `https://wa.me/201069101974?text=مهتم بمشروع: ${p.title}`;
             document.getElementById('detailModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
         }
 
         function closeModal() { 
             document.getElementById('detailModal').classList.add('hidden'); 
+            document.body.style.overflow = 'auto';
         }
     </script>
 </body>
