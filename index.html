@@ -192,23 +192,30 @@
 
     <script>
         const projects = [
-            { id: '1', title: 'حملة إعلانية إبداعية', category: 'social', desc: 'بوستات سوشيال ميديا مبتكرة تعكس هوية البراند بدقة وتجذب الانتباه.', img: 'https://i.postimg.cc/RZFxrfRf/Whats-App-Image-2026-03-11-at-9-46-56-AM.jpg' },
-            { id: '2', title: 'تصميم بصري حديث', category: 'social', desc: 'تجربة بصرية متكاملة تعتمد على تناسق الألوان والخطوط العصرية.', img: 'https://i.postimg.cc/wM8SLzqM/Whats-App-Image-2026-03-11-at-5-36-56-AM.jpg' },
-            { id: '3', title: 'توازن الألوان', category: 'social', desc: 'دمج العناصر الفنية لخلق توازن بصري مريح ومحفز للجمهور.', img: 'https://i.postimg.cc/15Mj5wqs/Whats-App-Image-2026-03-11-at-5-36-56-AM-(1).jpg' },
-            { id: '4', title: 'هوية رقمية', category: 'social', desc: 'بناء هوية قوية على منصات التواصل تعزز من قيمة العلامة التجارية.', img: 'https://i.postimg.cc/X781sdN6/Whats-App-Image-2026-03-11-at-5-36-55-AM.jpg' },
-            { id: '5', title: 'بوست مبتكر ', category: 'social', desc: 'تصميم جذاب يعكس هوية البراند ويشد انتباه المتابعين.', img: 'https://i.postimg.cc/vBwKm6rF/Whats-App-Image-2026-03-11-at-9-33-31-AM-(1).jpg' },
-            { id: '6', title: 'بوست مبتكر', category: 'social', desc: 'بوست بصري متناسق يجمع بين الألوان والخطوط العصرية.', img: 'https://i.postimg.cc/wTRDwbK0/Whats-App-Image-2026-03-11-at-9-33-31-AM.jpg' },
-            { id: '7', title: 'بوست مبتكر', category: 'social', desc: 'تصميم يخلق توازن بصري مريح ويحفز التفاعل.', img: 'https://i.postimg.cc/ydNZcLX3/Whats-App-Image-2026-03-11-at-9-33-31-AM-(3).jpg' },
-            { id: '8', title: 'بوست مبتكر', category: 'social', desc: 'محتوى يبرز هوية البراند ويعزز من قيمته الرقمية.', img: 'https://i.postimg.cc/wTNsXyJw/Whats-App-Image-2026-03-11-at-9-33-31-AM-(2).jpg' },
-            { id: '9', title: 'بوست مبتكر', category: 'social', desc: 'تصميم تفاعلي يركز على جذب المتابعين والمشاركة.', img: 'https://i.postimg.cc/fy9kfp3T/Whats-App-Image-2026-03-11-at-9-33-28-AM.jpg' },
-            { id: '10', title: 'بوست مبتكر ', category: 'social', desc: 'مزيج من الإبداع والوضوح البصري لجذب الانتباه.', img: 'https://i.postimg.cc/gjZHQGtc/Whats-App-Image-2026-03-11-at-9-33-27-AM.jpg' },
-            { id: '11', title: 'تصميم لوجو ', category: 'logo', desc: 'لوجو مبتكر يعكس هوية البراند بشكل احترافي وجذاب.', img: 'https://i.postimg.cc/4dMrpNhC/Whats-App-Image-2026-03-11-at-5-37-52-AM-(1).jpg' },
-            { id: '12', title: 'تصميم لوجو ', category: 'logo', desc: 'تصميم فريد يجمع بين البساطة والتميز البصري للعلامة التجارية.', img: 'https://i.postimg.cc/50jhHFyY/Whats-App-Image-2026-03-11-at-5-37-51-AM-(1).jpg' },
-            { id: '13', title: 'تصميم لوجو ', category: 'logo', desc: 'لوجو يعكس الاحترافية ويترك انطباعًا قويًا لدى العملاء.', img: 'https://i.postimg.cc/TPk8Ycd8/Whats-App-Image-2026-03-11-at-5-37-52-AM.jpg' },
-            { id: '14', title: 'تصميم لوجو ', category: 'logo', desc: 'لوجو حديث ومتناسق يعزز من هوية العلامة التجارية.', img: 'https://i.postimg.cc/rwNX7k7R/Whats-App-Image-2026-03-11-at-5-37-51-AM.jpg' },
-            { id: '15', title: 'تصميم واجهة ', category: 'uiux', desc: 'واجهة مستخدم حديثة توفر تجربة سلسة وجذابة للمستخدمين.', img: 'https://i.postimg.cc/4xB2zNr0/Whats-App-Image-2026-03-11-at-5-56-57-AM.jpg' },
-            { id: '16', title: 'تصميم واجهة ', category: 'uiux', desc: 'تصميم يركز على سهولة التفاعل وتقديم تجربة مستخدم مميزة.', img: 'https://i.postimg.cc/fRwgt0gX/Whats-App-Image-2026-03-11-at-9-33-27-AM-(1).jpg' }, 
-        ];
+    { id: '1', title: 'حملة إعلانية إبداعية', category: 'social', desc: 'بوستات سوشيال ميديا مبتكرة تعكس هوية البراند بدقة وتجذب الانتباه.', img: 'https://i.postimg.cc/RZFxrfRf/Whats-App-Image-2026-03-11-at-9-46-56-AM.jpg' },
+    { id: '2', title: 'تصميم بصري حديث', category: 'social', desc: 'تجربة بصرية متكاملة تعتمد على تناسق الألوان والخطوط العصرية.', img: 'https://i.postimg.cc/wM8SLzqM/Whats-App-Image-2026-03-11-at-5-36-56-AM.jpg' },
+    { id: '3', title: 'توازن الألوان', category: 'social', desc: 'دمج العناصر الفنية لخلق توازن بصري مريح ومحفز للجمهور.', img: 'https://i.postimg.cc/15Mj5wqs/Whats-App-Image-2026-03-11-at-5-36-56-AM-(1).jpg' },
+    { id: '4', title: 'هوية رقمية', category: 'social', desc: 'بناء هوية قوية على منصات التواصل تعزز من قيمة العلامة التجارية.', img: 'https://i.postimg.cc/X781sdN6/Whats-App-Image-2026-03-11-at-5-36-55-AM.jpg' },
+    { id: '5', title: 'بوست مبتكر', category: 'social', desc: 'تصميم جذاب يعكس هوية البراند ويشد انتباه المتابعين.', img: 'https://i.postimg.cc/vBwKm6rF/Whats-App-Image-2026-03-11-at-9-33-31-AM-(1).jpg' },
+    { id: '6', title: 'بوست مبتكر', category: 'social', desc: 'بوست بصري متناسق يجمع بين الألوان والخطوط العصرية.', img: 'https://i.postimg.cc/wTRDwbK0/Whats-App-Image-2026-03-11-at-9-33-31-AM.jpg' },
+    { id: '7', title: 'بوست مبتكر', category: 'social', desc: 'تصميم يخلق توازن بصري مريح ويحفز التفاعل.', img: 'https://i.postimg.cc/ydNZcLX3/Whats-App-Image-2026-03-11-at-9-33-31-AM-(3).jpg' },
+    { id: '8', title: 'بوست مبتكر', category: 'social', desc: 'محتوى يبرز هوية البراند ويعزز من قيمته الرقمية.', img: 'https://i.postimg.cc/wTNsXyJw/Whats-App-Image-2026-03-11-at-9-33-31-AM-(2).jpg' },
+    { id: '9', title: 'بوست مبتكر', category: 'social', desc: 'تصميم تفاعلي يركز على جذب المتابعين والمشاركة.', img: 'https://i.postimg.cc/fy9kfp3T/Whats-App-Image-2026-03-11-at-9-33-28-AM.jpg' },
+    { id: '10', title: 'بوست مبتكر', category: 'social', desc: 'مزيج من الإبداع والوضوح البصري لجذب الانتباه.', img: 'https://i.postimg.cc/gjZHQGtc/Whats-App-Image-2026-03-11-at-9-33-27-AM.jpg' },
+    
+    // --- المشاريع الجديدة المضافة ---
+    { id: '11', title: 'بوست مبتكر', category: 'social', desc: 'تصميم عصري يعزز من حضورك الرقمي بلمسة إبداعية وفريدة.', img: 'https://i.postimg.cc/hGdqLqsJ/Social-media-design-20260326-155627-0000.png' },
+    { id: '12', title: 'بوست مبتكر', category: 'social', desc: 'تنسيق بصري احترافي مصمم خصيصاً لزيادة التفاعل وبناء الولاء.', img: 'https://i.postimg.cc/rwzTp4t0/file-0000000010b8720a8cbf719bac2e4be2.png' },
+    // ---------------------------------
+    
+    { id: '13', title: 'تصميم لوجو', category: 'logo', desc: 'لوجو مبتكر يعكس هوية البراند بشكل احترافي وجذاب.', img: 'https://i.postimg.cc/4dMrpNhC/Whats-App-Image-2026-03-11-at-5-37-52-AM-(1).jpg' },
+    { id: '14', title: 'تصميم لوجو', category: 'logo', desc: 'تصميم فريد يجمع بين البساطة والتميز البصري للعلامة التجارية.', img: 'https://i.postimg.cc/50jhHFyY/Whats-App-Image-2026-03-11-at-5-37-51-AM-(1).jpg' },
+    { id: '15', title: 'تصميم لوجو', category: 'logo', desc: 'لوجو يعكس الاحترافية ويترك انطباعًا قويًا لدى العملاء.', img: 'https://i.postimg.cc/TPk8Ycd8/Whats-App-Image-2026-03-11-at-5-37-52-AM.jpg' },
+    { id: '16', title: 'تصميم لوجو', category: 'logo', desc: 'لوجو حديث ومتناسق يعزز من هوية العلامة التجارية.', img: 'https://i.postimg.cc/rwNX7k7R/Whats-App-Image-2026-03-11-at-5-37-51-AM.jpg' },
+    { id: '17', title: 'تصميم واجهة', category: 'uiux', desc: 'واجهة مستخدم حديثة توفر تجربة سلسة وجذابة للمستخدمين.', img: 'https://i.postimg.cc/4xB2zNr0/Whats-App-Image-2026-03-11-at-5-56-57-AM.jpg' },
+    { id: '18', title: 'تصميم واجهة', category: 'uiux', desc: 'تصميم يركز على سهولة التفاعل وتقديم تجربة مستخدم مميزة.', img: 'https://i.postimg.cc/fRwgt0gX/Whats-App-Image-2026-03-11-at-9-33-27-AM-(1).jpg' },
+];
+
         
         let currentRotation = 0;
         let currentCategory = 'social';
